@@ -1,7 +1,7 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 
-export default function useFetch(url) {
+export default function useFetch(url, mountingCall = true, shouldPreservePreviousData = true) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
@@ -10,6 +10,9 @@ export default function useFetch(url) {
   const fetchData = async (newUrl = url) => {
     try {
       setLoading(true);
+      if (!shouldPreservePreviousData) {
+        setData(null)
+      }
       setError(false);
       const result = await axios.get(newUrl, { signal: controller.signal });
       if (!result.data) {
@@ -26,7 +29,9 @@ export default function useFetch(url) {
   };
 
   useEffect(() => {
-    fetchData();
+    if (mountingCall) {
+      fetchData()
+    }
     return () => controller.abort();
   }, []);
 
