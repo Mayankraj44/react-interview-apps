@@ -19,6 +19,7 @@ import PaginationBackend from "./pagination-be/PaginationBackend";
 import ProgressBar from "./progress-bar/ProgressBar";
 import Slider from "./slider/Slider";
 import TicTacToe from "./tic-tac-toe/TicTacToe";
+import Typeahead from "./typeahead/Typeahead";
 
 export const routerConfig = createBrowserRouter([
   {
@@ -100,6 +101,10 @@ export const routerConfig = createBrowserRouter([
       {
         path: "/tic-tac-toe",
         element: <TicTacToe />,
+      },
+      {
+        path: "/typeahead",
+        element: <Typeahead />,
       },
     ],
   },

@@ -1,0 +1,73 @@
+.typeahead-root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  color: #f3f4f6;
+}
+
+.typeahead-root h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.typeahead-container {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+}
+
+.typeahead-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #374151;
+  background-color: #1f2937;
+  color: #ffffff;
+  outline: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.typeahead-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+.typeahead-suggestions-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 0.5rem;
+  padding: 0;
+  list-style: none;
+  background-color: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  max-height: 250px;
+  overflow-y: auto;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+}
+
+.typeahead-suggestion-item {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.typeahead-suggestion-item:hover,
+.typeahead-suggestion-item.active {
+  background-color: #374151;
+  color: #60a5fa;
+}
+
+.typeahead-no-results {
+  padding: 0.75rem 1rem;
+  color: #9ca3af;
+  font-style: italic;
+}
