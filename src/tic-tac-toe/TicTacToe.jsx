@@ -1,52 +1,94 @@
-import { useState } from "react"
-import "./index.css"
+import { useState } from "react";
+import "./index.css";
 
-const SIZE=3
-export default function TicTacToe(){
-    const [board,setBoard]=useState(Array.from({length:SIZE},()=>Array(SIZE).fill(0)))
-    const [data,setData]=useState({
-        ROW:Array(SIZE).fill(0),
-        COL:Array(SIZE).fill(0),
-        DIAG:0,
-        ANTI_DIAG:0
-    })
-    const [player,setPlayer]=useState(1)
-    const [success,setSuccess]=useState(false)
-    const handleClick=(row,col,player)=>{
-        if(row<0 || col<0 || row>SIZE || col>SIZE || board[row][col]!==0 || (player!==1 && player!==-1)){
-            return 
-        }
-        const newBoard=structuredClone(board)
-        newBoard[row][col]=player;
-        setBoard(newBoard)
-        const newData=structuredClone(data)
-        newData.ROW[row]+=player
-        newData.COL[col]+=player
-        if(row==col){
-           newData.DIAG+=player
-        }
-        if(row== SIZE-1-col){
-            newData.ANTI_DIAG+=player
-        }
-        setData(newData)
-        if(newData.ROW[row]== Math.abs(SIZE) || newData.COL[col]== Math.abs(SIZE)|| newData.DIAG== Math.abs(SIZE)|| newData.ANTI_DIAG== Math.abs(SIZE)){
-           return setSuccess(true)
-        }
-        togglePlayer()
-    }
-    const togglePlayer=()=>{
-        if(player==1){
-            setPlayer(-1)
-        }
-        else{
-            setPlayer(1)
-        }
-    }
-    return <div className="board" style={{gridTemplateColumns: `repeat(${board.length},auto`}}>
-        {board?.map((row,rowInd)=>
-               row?.map((val,colInd)=><div onClick={()=> !success && handleClick(rowInd,colInd,player)} key={rowInd+" "+colInd} className="board-cell">{val==1 ? "A" : val==-1?  "B" : ""}</div>)
-        )}
-        {success && <p>{player === 1 ? "A" :"B" } Wins </p>}
+const WIN_LINES = [
+  [0, 1, 2], [3, 4, 5], [6, 7, 8],
+  [0, 3, 6], [1, 4, 7], [2, 5, 8],
+  [0, 4, 8], [2, 4, 6],
+];
 
+const emptyBoard = () => Array(9).fill(0);
+
+const getWinner = (cells) => {
+  for (const line of WIN_LINES) {
+    const [a, b, c] = line;
+    if (cells[a] !== 0 && cells[a] === cells[b] && cells[a] === cells[c]) {
+      return { player: cells[a], line };
+    }
+  }
+  return null;
+};
+
+export default function TicTacToe() {
+  const [board, setBoard] = useState(emptyBoard);
+  const [player, setPlayer] = useState(1);
+  const [result, setResult] = useState(null); // null | { type: "win", player, line } | { type: "draw" }
+
+  const handleClick = (index) => {
+    if (result || board[index] !== 0) return;
+
+    const next = [...board];
+    next[index] = player;
+    setBoard(next);
+
+    const winner = getWinner(next);
+    if (winner) {
+      setResult({ type: "win", player: winner.player, line: winner.line });
+      return;
+    }
+    if (next.every((cell) => cell !== 0)) {
+      setResult({ type: "draw" });
+      return;
+    }
+    setPlayer(-player);
+  };
+
+  const reset = () => {
+    setBoard(emptyBoard());
+    setPlayer(1);
+    setResult(null);
+  };
+
+  const status = result
+    ? result.type === "win"
+      ? `${result.player === 1 ? "Player X" : "Player O"} wins!`
+      : "It's a draw!"
+    : `${player === 1 ? "Player X" : "Player O"}'s turn`;
+
+  return (
+    <div className="ttt-root">
+      <div className="ttt-header">
+        <h1 className="ttt-title">Tic Tac Toe</h1>
+        <p className={`ttt-status ${result ? "ttt-status-done" : ""}`}>{status}</p>
+      </div>
+
+      <div className="ttt-board">
+        {board.map((val, index) => {
+          const isWinning = result?.type === "win" && result.line.includes(index);
+          const canPlay = !result && val === 0;
+          return (
+            <button
+              key={index}
+              type="button"
+              onClick={() => handleClick(index)}
+              disabled={!canPlay}
+              aria-label={`Cell ${index + 1}${val === 1 ? ", X" : val === -1 ? ", O" : ""}`}
+              className={[
+                "ttt-cell",
+                val === 1 ? "ttt-x" : val === -1 ? "ttt-o" : "",
+                isWinning ? "ttt-win" : "",
+                canPlay ? "ttt-playable" : "",
+              ].join(" ")}
+            >
+              {val === 1 ? "X" : val === -1 ? "O" : ""}
+            </button>
+          );
+        })}
+      </div>
+
+      <button type="button" onClick={reset} className="ttt-reset">
+        New Game
+      </button>
     </div>
+  );
 }
