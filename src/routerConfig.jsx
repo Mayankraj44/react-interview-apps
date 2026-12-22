@@ -20,6 +20,7 @@ import ProgressBar from "./progress-bar/ProgressBar";
 import Slider from "./slider/Slider";
 import TicTacToe from "./tic-tac-toe/TicTacToe";
 import Typeahead from "./typeahead/Typeahead";
+import FileExplorer from "./file-explorer/FileExplorer";
 
 export const routerConfig = createBrowserRouter([
   {
@@ -105,6 +106,10 @@ export const routerConfig = createBrowserRouter([
       {
         path: "/typeahead",
         element: <Typeahead />,
+      },
+      {
+        path: "/file-explorer",
+        element: <FileExplorer />,
       },
     ],
   },
