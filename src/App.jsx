@@ -6,27 +6,11 @@ import { ArrowLeftIcon, ReactLogoIcon } from "./components/AppIcons";
 function App() {
   const { pathname } = useLocation();
   const isHome = pathname === "/";
-  const isSolider = pathname === "/solider";
   const currentApp = APP_NAMES.find((app) => app.url === pathname);
 
   if (isHome) {
     return (
       <div className="min-h-screen w-full bg-[#090d16] text-slate-100">
-        <Outlet />
-      </div>
-    );
-  }
-
-  if (isSolider) {
-    return (
-      <div className="min-h-screen w-full bg-[#090d16] text-slate-100">
-        <Link
-          to="/"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 rounded-full border border-white/15 bg-slate-900/80 px-4 py-2 text-sm font-medium text-slate-200 backdrop-blur-md shadow-lg transition hover:border-indigo-400/50 hover:text-white"
-        >
-          <ArrowLeftIcon className="w-4 h-4" />
-          Back to Home
-        </Link>
         <Outlet />
       </div>
     );

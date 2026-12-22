@@ -18,8 +18,8 @@ function PaginationBackend() {
     const OFFSET = (currentPage - 1) * PAGE_LIMIT;
     refetch(
       PAGINTION_API_BASE_URL +
-        `?limit=${PAGE_LIMIT}&skip=${OFFSET}` +
-        SELECTOR_QUERY
+      `?limit=${PAGE_LIMIT}&skip=${OFFSET}` +
+      SELECTOR_QUERY
     );
   }, [currentPage]);
 
@@ -41,7 +41,7 @@ function PaginationBackend() {
   }
 
   return (
-    <>
+    <div>
       <div className="flex flex-wrap">
         {productList?.map((product) => (
           <ProductCard key={product.id} {...product} />
@@ -71,7 +71,7 @@ function PaginationBackend() {
           </span>
         </div>
       )}
-    </>
+    </div>
   );
 }
 

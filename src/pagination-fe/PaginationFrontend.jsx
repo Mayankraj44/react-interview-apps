@@ -11,8 +11,8 @@ function PaginationFrontend() {
   const { data, loading, error } = useFetch(PAGINATION_FE_BASE_URL);
   const NO_OF_PAGES = Math.ceil(data?.total / currentPageLimit) || 0;
 
-  const start=(currentPage - 1) * currentPageLimit;
-  const end=start+currentPageLimit
+  const start = (currentPage - 1) * currentPageLimit;
+  const end = start + currentPageLimit
 
 
   const handlePageChange = (pN) => {
@@ -29,15 +29,15 @@ function PaginationFrontend() {
   }
 
   return (
-    <>
+    <div>
       <PageLimitDropDown currentPageLimit={currentPageLimit} changeCurrentPageLimit={setCurrentPageLimit} />
       <div className="flex flex-wrap">
-        {data?.products?.length && data?.products?.slice(start,end)?.map((product) => (
+        {data?.products?.length && data?.products?.slice(start, end)?.map((product) => (
           <ProductCard key={product.id} {...product} />
         ))}
       </div>
       <Pagination handlePageChange={handlePageChange} currentPage={currentPage} NO_OF_PAGES={NO_OF_PAGES} />
-    </>
+    </div>
   );
 }
 
