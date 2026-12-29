@@ -1,6 +1,9 @@
-export default function ShimmerCard(){
-    return <div className="w-48 h-50">
-                <div className="w-full aspect-square bg-gray-100 shimmer-img animate rounded-md mb-2" />
-                <p  className="w-11/12 line animate"></p>
-            </div>
+export default function ShimmerCard() {
+  return (
+    <div className="is-card is-card-skeleton" aria-hidden="true">
+      <div className="is-img is-shimmer" />
+      <div className="is-card-title"><div className="is-line is-shimmer" /></div>
+      <span className="is-card-meta"><div className="is-line is-shimmer" style={{ width: "50%" }} /></span>
+    </div>
+  );
 }
