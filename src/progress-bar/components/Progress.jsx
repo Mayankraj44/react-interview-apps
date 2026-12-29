@@ -9,7 +9,7 @@ export default function Progress({ value }) {
             setProgressValue(progressVal)
         }, 0)
         return () => clearTimeout(timer)
-    }, [])
+    }, [value])
 
 
     return <>
