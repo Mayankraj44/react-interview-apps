@@ -1,18 +1,17 @@
-import React from "react";
-
-const Star = ({
-  active,
-  onClickHandler,
-  onHoverHandler,
-  onHoverOutHandler,
-}) => {
+const Star = ({ active, index, onClickHandler, onHoverHandler, onHoverOutHandler }) => {
   return (
-    <div
-      className={`star ${active && "full"}`}
+    <button
+      type="button"
+      aria-label={`${index} star${index > 1 ? "s" : ""}`}
+      className={`star-btn ${active ? "star-btn-on" : ""}`}
       onClick={onClickHandler}
       onMouseEnter={onHoverHandler}
       onMouseLeave={onHoverOutHandler}
-    ></div>
+      onFocus={onHoverHandler}
+      onBlur={onHoverOutHandler}
+    >
+      <span className="star" />
+    </button>
   );
 };
 
