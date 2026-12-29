@@ -187,7 +187,7 @@ export const MINESWEEPER_GAME_STATE = {
   OVER: "OVER",
   WON: "WON"
 }
-export const PAGINATION_FE_BASE_URL = PAGINTION_API_BASE_URL + "?limit=2000&select=id,title,description,price,thumbnail";
+export const PAGINATION_FE_BASE_URL = PAGINTION_API_BASE_URL + "?limit=2000&select=id,title,description,price,thumbnail,category,rating";
 //Limit 2000 to mimic that all product data is get in 1 singel api call
 export const PAGE_LIMIT_OPTIONS = [5, 10, 15, 20]
 
