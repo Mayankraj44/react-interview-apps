@@ -1,4 +1,4 @@
-import React, { Children, useState } from 'react'
+import { useState } from 'react'
 import { File } from './File'
 
 export const Folder = ({ data }) => {
@@ -15,9 +15,9 @@ export const Folder = ({ data }) => {
             <div className={`${show ? 'block' : 'hidden'}`}>
                 {data?.children?.map((child) => {
                     if (child.type === "file") {
-                        return <File data={child} />
+                        return <File key={child.id ?? child.name} data={child} />
                     }
-                    return <Folder data={child} />
+                    return <Folder key={child.id ?? child.name} data={child} />
                 })}
             </div>
 

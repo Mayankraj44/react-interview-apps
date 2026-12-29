@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 //instead of using a state for active and inactive tiles just use the flat method and sequence state
 // to calculate the active tiles as sequence will have all the active tiles index

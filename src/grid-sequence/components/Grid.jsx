@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 const createGrid = (size, disabledList) => {
   return Array(size)
@@ -61,9 +61,10 @@ const Grid = ({ size = 3, disabledList }) => {
   return (
     <div className="container">
       {tiles?.map((row, rowIndex) => (
-        <div className="row">
+        <div key={rowIndex} className="row">
           {row?.map((val, colIndex) => (
             <div
+              key={colIndex}
               className={`tile ${val ? "active" : "inactive"} ${val === null && "disabled"}`}
               onClick={() =>
                 !val && !reversingFlag && handleTileClick(rowIndex, colIndex)

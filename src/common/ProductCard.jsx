@@ -1,4 +1,3 @@
-import React from "react";
 
 function ProductCard({ title, description, price, thumbnail }) {
   return (

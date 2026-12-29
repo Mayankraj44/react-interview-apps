@@ -1,4 +1,3 @@
-import React from 'react'
 import { MINESWEEPER_DIFFICULTY_LEVELS } from '../../utils/const'
 
 const DifficultyChooser = ({onDifficultySelect}) => {

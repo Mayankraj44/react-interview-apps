@@ -201,7 +201,7 @@ const Typeahead = () => {
 
               {!loading && !error && data?.length === 0 && (
                 <div className="px-4 py-4 text-center text-sm text-slate-400 italic">
-                  No suggestions found for "{debouncedQuery}"
+                  No suggestions found for &quot;{debouncedQuery}&quot;
                 </div>
               )}
 

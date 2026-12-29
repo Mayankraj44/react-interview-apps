@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import useFetch from "../custom-hooks/useFetch";
 import { PAGINATION_FE_BASE_URL } from "../utils/const";
 import ProductCard from "../common/ProductCard";

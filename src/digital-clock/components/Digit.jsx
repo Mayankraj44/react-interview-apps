@@ -1,4 +1,3 @@
-import React from "react";
 import { digitSegments } from "./helper";
 
 const Digit = ({ value }) => {
