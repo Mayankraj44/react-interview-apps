@@ -1,14 +1,33 @@
-.slider-outer{
-    background-color: white;
-    width: 500px;
-    height:100px;
-    border-radius: 25px;
-    overflow: hidden;
-    margin: 0px 10px;
+/* soft light cards, thin track, round thumb */
+.sl-page { width:min(100%, 520px); display:flex; flex-direction:column; gap:22px; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.sl-title { font-size:.75rem; font-weight:600; letter-spacing:.3em; text-transform:uppercase; color:#8b93a5; text-align:center; }
+.sl-card {
+  display:flex; flex-direction:column; gap:26px; padding:28px 30px 24px; background:#f5efe3; color:#1d1b17; border-radius:28px;
+  box-shadow: 0 1px 0 #fff inset, 0 30px 50px -28px rgba(0,0,0,.7);
 }
-.slider-inner{
-    background-color: white;
-    height:100px;
-    background-color: green;
-    cursor: pointer;
+.sl-head { display:flex; justify-content:space-between; align-items:flex-end; }
+.sl-name { font-size:.8rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#8a8170; }
+.sl-readout { font-size:2.6rem; font-weight:300; line-height:.9; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+.sl-hint { font-size:.75rem; color:#8a8170; text-align:center; }
+
+.sl-track {
+  position:relative; height:8px; margin:6px 14px; background:#ded5c2; border-radius:999px;
+  cursor:pointer; touch-action:none; user-select:none; outline:none;
 }
+.slider-inner { height:100%; background:#ff6a3d; border-radius:999px; }
+.sl-thumb {
+  position:absolute; top:50%; width:28px; height:28px; margin:-14px 0 0 -14px; background:#fff; border-radius:50%;
+  box-shadow: 0 2px 6px rgba(0,0,0,.28), 0 0 0 1px rgba(0,0,0,.06);
+  transition: transform .15s cubic-bezier(.3,1.6,.6,1), box-shadow .15s;
+}
+.sl-track:hover .sl-thumb { transform:scale(1.12); }
+.sl-dragging .sl-thumb { transform:scale(1.25); box-shadow: 0 4px 12px rgba(0,0,0,.3), 0 0 0 8px rgba(255,106,61,.18); }
+.sl-track:focus-visible .sl-thumb { box-shadow: 0 2px 6px rgba(0,0,0,.28), 0 0 0 5px rgba(255,106,61,.35); }
+
+.sl-bubble {
+  position:absolute; bottom:calc(100% + 12px); left:50%; transform:translate(-50%, 4px); padding:3px 10px; background:#1d1b17; color:#f5efe3;
+  border-radius:999px; font-size:.72rem; font-weight:600; opacity:0; pointer-events:none; transition:opacity .15s, transform .15s;
+}
+.sl-track:hover .sl-bubble, .sl-dragging .sl-bubble, .sl-track:focus-visible .sl-bubble { opacity:1; transform:translate(-50%, 0); }
+
+.sl-ticks { display:flex; justify-content:space-between; margin:-12px 0 0; padding:0 8px; font-size:.65rem; color:#a39a86; font-variant-numeric:tabular-nums; }
