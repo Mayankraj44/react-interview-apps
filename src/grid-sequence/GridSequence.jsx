@@ -1,5 +1,3 @@
-import React from "react";
-import Grid from "./components/Grid";
 import "./index.css";
 import Grid2 from "./components/Grid2";
 

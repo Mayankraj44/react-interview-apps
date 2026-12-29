@@ -1,4 +1,3 @@
-import React from "react";
 import RevolvingWord from "./components/RevolvingWord";
 import "./index.css";
 

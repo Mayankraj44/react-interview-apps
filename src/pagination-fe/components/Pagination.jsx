@@ -8,7 +8,7 @@ export default function Pagination({handlePageChange,currentPage,NO_OF_PAGES}) {
                 Prev
             </span>
             {[...Array(NO_OF_PAGES)]?.map((_, pN) => (
-                <span
+                <span key={pN}
                     className={`${pN + 1 == currentPage && "font-bold text-blue-300"} cursor-pointer`}
                     onClick={() => handlePageChange(pN + 1)}
                 >

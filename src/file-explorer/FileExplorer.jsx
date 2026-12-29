@@ -1,5 +1,4 @@
 import { Folder } from "./components/Folder";
-import { File } from "./components/File"
 import "./index.css"
 // Decide what would be the structure of the object containing folder object
 // Additional Feature you can generate a new config also by adding new folder and files on the current config

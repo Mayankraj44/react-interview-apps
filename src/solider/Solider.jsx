@@ -7,7 +7,7 @@
 // get the top left from ref
 // based on condition update the top and left
 // change the top left styles of ref
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import styles from "./solider.module.css";
 
 function Solider() {

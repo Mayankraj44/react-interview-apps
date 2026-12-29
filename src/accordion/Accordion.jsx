@@ -26,7 +26,7 @@ export default function Accordion() {
     const handleAccordionClick = (index) => {
         if (openIndex.includes(index)) {
             const newOpenState = openIndex.filter((ind) => ind !== index);
-            return setIsOpen(newOpenState);
+            return setOpenIndex(newOpenState);
           }
           const newOpenState = [...openIndex];
           newOpenState.push(index);

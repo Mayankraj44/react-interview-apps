@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Cell } from "./Cell";
 import { MINESWEEPER_GAME_STATE } from "../../utils/const";
 
@@ -149,7 +149,7 @@ const Board = ({ size, minesCount = 10 }) => {
         }
         return neighbourCells;
     }
-    const isFirstClick = (cell) => {
+    const isFirstClick = () => {
         return openCellCount === 0;
     }
     const handleRightClick = (cell) => {

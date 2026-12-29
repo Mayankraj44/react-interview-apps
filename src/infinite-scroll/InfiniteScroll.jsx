@@ -23,7 +23,7 @@ export default function InfiniteScroll(){
 
     async function fetchData(){
         setLoading(true)
-        await new Promise((res,rej)=>{
+        await new Promise((res)=>{
             setTimeout(()=>{
                 res()
             },3000)
@@ -35,8 +35,8 @@ export default function InfiniteScroll(){
     }
     return <div className="flex flex-wrap gap-4">
         {data?.map((meme)=>(
-            <Card data={meme} />
+            <Card key={meme.id ?? meme.url} data={meme} />
         ))}
-        {loading && [...Array(20)].map((_)=>(<ShimmerCard />))}
+        {loading && [...Array(20)].map((_, i)=>(<ShimmerCard key={i} />))}
     </div>
 }

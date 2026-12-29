@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import useFetch from "../custom-hooks/useFetch";
 import { PAGINTION_API_BASE_URL } from "../utils/const";
 import ProductCard from "../common/ProductCard";
@@ -55,8 +55,7 @@ function PaginationBackend() {
           >
             Prev
           </span>
-          {[...Array(NO_OF_PAGES)]?.map((_, pN) => (
-            <span
+          {[...Array(NO_OF_PAGES)]?.map((_, pN) => (            <span key={pN}
               className={`${pN + 1 == currentPage && "font-bold text-blue-300"} cursor-pointer`}
               onClick={() => handlePageChange(pN + 1)}
             >

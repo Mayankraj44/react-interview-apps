@@ -1,13 +1,10 @@
-import React from "react";
 import "./index.css";
 
 import { useState } from "react";
-import DifficultyChooser from "./components/DifiicultyChooser";
 import Board from "./components/Board";
 
 const Minesweeper = () => {
-  const [isDifficultySelected, setIsDifficultySelected] = useState(null);
-  const [size, setSize] = useState(1)
+    const [size, setSize] = useState(1)
 
   return (
     <div className="minesweeper-root">

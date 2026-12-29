@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useRef, useState } from "react"
 
 export default function SliderBar({defaulValue=34}){
     const [value,setValue]=useState(defaulValue)
@@ -11,7 +11,7 @@ export default function SliderBar({defaulValue=34}){
         
         if(dragRef.current){
             
-            const {left,right}=containerRef.current?.getBoundingClientRect()
+            const {left,right}=containerRef.current.getBoundingClientRect()
             const currentX=e?.clientX;
             let value= ((currentX-left)*100 )/(right-left)
             value= value<0 ? 0 : value>100 ? 100 : value

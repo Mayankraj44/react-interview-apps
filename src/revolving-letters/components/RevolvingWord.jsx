@@ -1,4 +1,3 @@
-import React from "react";
 
 function RevolvingWord({ word }) {
   const duration = parseInt(word.length / 4);

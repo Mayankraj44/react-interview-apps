@@ -30,7 +30,7 @@ export function Debounce() {
         <div className="flex flex-col my-4">
           <label htmlFor="simple-text">Simple</label>
           <input
-            val={value2}
+            value={value2}
             id="simple-text"
             onChange={handleChange(setValue2)}
           />
@@ -38,7 +38,7 @@ export function Debounce() {
         <div className="flex flex-col my-4">
           <label htmlFor="debounce-text">Debounce</label>
           <input
-            val={value}
+            value={value}
             id="debounce-text"
             onChange={handleChange(setValue)}
           />
