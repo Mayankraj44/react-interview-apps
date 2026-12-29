@@ -1,19 +1,30 @@
-.progress-container{
-    border:solid 1px white;
-    height:50px;
-    border-radius: 25px;
-    overflow: hidden;
-    margin: 10px 0px;
-    position:relative;
+.pr-page { width:min(100%, 560px); display:flex; flex-direction:column; gap:18px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.pr-title { font-size:1.5rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#ffb000; }
+.pr-card { display:flex; flex-direction:column; gap:18px; padding:18px; background:#141821; border:2px solid #3a4150; border-radius:6px; box-shadow:6px 6px 0 #3a4150; }
+.pr-row { display:flex; flex-direction:column; gap:8px; }
+.pr-row-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+.pr-row .pr-row-head { margin-bottom:0; }
+.pr-name { font-size:.8rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#fff; }
+.pr-btns { display:flex; gap:8px; }
+.pr-btn {
+  padding:5px 12px; border-radius:6px; font:inherit; font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; cursor:pointer;
+  border:2px solid #3a4150; background:#1f2430; color:#c9cfdb; transition:transform .12s, box-shadow .12s, border-color .12s;
 }
-.progress-inner{
-    height: 50px;
-    background-color: green;
-    transition: width 1s ease-in-out;
+.pr-btn:hover:not(:disabled) { transform:translate(-2px,-2px); border-color:#ffb000; color:#fff; box-shadow:3px 3px 0 #3a4150; }
+.pr-btn:active:not(:disabled) { transform:none; box-shadow:none; }
+.pr-btn:disabled { opacity:.35; cursor:not-allowed; }
+.pr-primary { background:#ffb000; border-color:#0d0f14; color:#0d0f14; }
+.pr-primary:hover:not(:disabled) { color:#0d0f14; box-shadow:3px 3px 0 #ff5a36; }
+
+.pr-track { position:relative; height:36px; background:#0a0c11; border:2px solid #3a4150; border-radius:6px; overflow:hidden; }
+.pr-fill {
+  height:100%; background:#ffb000; transition:width .6s ease-out, background .3s;
+  background-image:repeating-linear-gradient(135deg, rgba(0,0,0,.14) 0 8px, transparent 8px 16px);
+  background-size:22.6px 22.6px; animation: pr-stripes 1s linear infinite;
 }
-.progress-label{
-    position: absolute;
-    top:50%;
-    left:50%;
-    transform: translate(-50%,-50%);
+.pr-done { background-color:#6bdc5a; animation:none; }
+@keyframes pr-stripes { to { background-position:22.6px 0; } }
+.pr-label {
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-size:.8rem; font-weight:800; color:#fff; text-shadow:-1px -1px 0 #0d0f14, 1px -1px 0 #0d0f14, -1px 1px 0 #0d0f14, 1px 1px 0 #0d0f14, 0 0 4px #0d0f14;
 }
