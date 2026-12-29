@@ -1,94 +1,47 @@
-.minesweeper-root {
-  padding: 1rem;
-}
+.ms-root { display:flex; flex-direction:column; align-items:center; gap:16px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.ms-title { font-size:1.5rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#ffb000; }
+.ms-hint { color:#8b93a5; font-size:.75rem; text-align:center; }
 
-.minesweeper-root h2 {
-  margin: 0 0 0.5rem 0;
+.ms-levels { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+.ms-btn {
+  display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 16px; border-radius:6px;
+  font:inherit; font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer;
+  border:2px solid #3a4150; background:#1f2430; color:#c9cfdb; transition:transform .12s, box-shadow .12s, border-color .12s;
 }
+.ms-btn:hover { transform:translate(-2px,-2px); border-color:#ffb000; color:#fff; box-shadow:3px 3px 0 #3a4150; }
+.ms-btn-sub { font-size:.65rem; font-weight:400; letter-spacing:0; opacity:.7; }
+.ms-btn-active { background:#ffb000; border-color:#0d0f14; color:#0d0f14; }
+.ms-btn-active:hover { color:#0d0f14; }
 
-.cell {
-  width: 32px;
-  height: 32px;
-  margin: 1.5px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  font-weight: 800;
-  border-radius: 4px;
-  user-select: none;
-  cursor: pointer;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  transition: all 0.1s ease-in-out;
+.ms-board-wrap { display:flex; flex-direction:column; gap:12px; padding:14px; background:#141821; border:2px solid #3a4150; border-radius:6px; box-shadow:6px 6px 0 #3a4150; }
+.ms-bar { display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:#0a0c11; border:2px solid #3a4150; }
+.ms-lcd { font-size:1.6rem; font-weight:800; letter-spacing:.1em; color:#ff5a36; text-shadow:0 0 8px rgba(255,90,54,.55); min-width:3.2ch; text-align:center; }
+.ms-face {
+  width:44px; height:44px; padding:0; font-size:1.5rem; line-height:1; cursor:pointer; border-radius:6px;
+  background:#3a4150; border:2px solid #0d0f14; box-shadow:3px 3px 0 #0d0f14; transition:transform .1s, box-shadow .1s;
 }
+.ms-face:hover { transform:translate(-1px,-1px); box-shadow:4px 4px 0 #0d0f14; }
+.ms-face:active { transform:translate(2px,2px); box-shadow:1px 1px 0 #0d0f14; }
 
-/* Closed Cell Styling: Modern 3D Bevel with hover animation */
-.cell.closed {
-  background: linear-gradient(135deg, #4a5568, #2d3748);
-  border: 1px solid #1a202c;
-  box-shadow: inset 1px 1px 0px rgba(255, 255, 255, 0.15),
-    inset -1px -1px 0px rgba(0, 0, 0, 0.3),
-    0 2px 4px rgba(0, 0, 0, 0.2);
+.ms-grid { display:grid; grid-template-columns:repeat(var(--n), var(--cs)); border:2px solid #0a0c11; }
+.ms-cell {
+  width:var(--cs); height:var(--cs); padding:0; border-radius:0; margin:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:calc(var(--cs) * .5); font-weight:800; line-height:1; user-select:none; cursor:pointer;
 }
-
-.cell.closed:hover {
-  background: linear-gradient(135deg, #718096, #4a5568);
-  transform: scale(1.05);
-  box-shadow: inset 1px 1px 0px rgba(255, 255, 255, 0.25),
-    0 4px 6px rgba(0, 0, 0, 0.3);
+.ms-closed {
+  background:#4a5164; border:2px solid; border-color:#6b7590 #262c3a #262c3a #6b7590;
 }
+.ms-closed:hover { background:#586079; }
+.ms-closed:active { border-color:#262c3a; background:#3a4150; }
+.ms-cell:focus-visible { outline:2px dashed #ffb000; outline-offset:-4px; z-index:1; }
+.ms-open { background:#161a24; border:1px solid #232938; cursor:default; }
+.ms-exploded { background:#ff5a36 !important; }
+.ms-wrong { background:#3b1f24; color:#ff5a36; }
 
-.cell.closed:active {
-  transform: scale(0.95);
-  background: #2d3748;
-}
+.ms-n1 { color:#5ab0ff; } .ms-n2 { color:#5fd068; } .ms-n3 { color:#ff6b5b; } .ms-n4 { color:#b08cff; }
+.ms-n5 { color:#ffa04d; } .ms-n6 { color:#3dd6c6; } .ms-n7 { color:#e6e0d0; } .ms-n8 { color:#8b93a5; }
 
-/* Open Cell Styling: Flat, recessed, slightly darker background */
-.cell.open {
-  background-color: #1a202c;
-  border: 1px solid #2d3748;
-  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.5);
-  cursor: default;
-}
-
-/* Color codes for neighboring mines */
-.cell.open.mines-1 {
-  color: #3182ce;
-}
-
-/* Blue */
-.cell.open.mines-2 {
-  color: #38a169;
-}
-
-/* Green */
-.cell.open.mines-3 {
-  color: #e53e3e;
-}
-
-/* Red */
-.cell.open.mines-4 {
-  color: #805ad5;
-}
-
-/* Purple */
-.cell.open.mines-5 {
-  color: #dd6b20;
-}
-
-/* Orange/Brown */
-.cell.open.mines-6 {
-  color: #008080;
-}
-
-/* Teal */
-.cell.open.mines-7 {
-  color: #4a5568;
-}
-
-/* Slate */
-.cell.open.mines-8 {
-  color: #a0aec0;
-}
-
-/* Gray */
+.ms-banner { min-height:1.4em; text-align:center; font-weight:800; letter-spacing:.1em; text-transform:uppercase; font-size:.85rem; }
+.ms-banner-win { color:#ffb000; }
+.ms-banner-lose { color:#ff5a36; }

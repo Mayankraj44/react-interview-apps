@@ -1,208 +1,153 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Cell } from "./Cell";
-import { MINESWEEPER_GAME_STATE } from "../../utils/const";
+import { MINESWEEPER_GAME_STATE as STATE } from "../../utils/const";
 
-function generateBoard(size) {
-    const board = [];
-    let index = 0
-    for (let i = 0; i < size; i++) {
-        const row = [];
-        for (let j = 0; j < size; j++) {
-            //   isMine: true/false,       The hidden identity
-            //   isOpened: true/false,     Has the player clicked it?
-            //   isFlagged: true/false,    Has the player right-clicked it?
-            //   neighborMines: 0 to 8     The calculated count
+const makeBoard = (size) =>
+  Array.from({ length: size }, (_, x) =>
+    Array.from({ length: size }, (_, y) => ({
+      x, y, isMine: false, isOpened: false, isFlagged: false, neighborMines: 0, exploded: false,
+    })),
+  );
 
-            row.push({ key: index++, xCordinate: i, yCordinate: j, isMine: false, isOpened: false, neighborMines: 0, isFlagged: false });
+const cloneBoard = (board) => board.map((row) => row.map((c) => ({ ...c })));
 
-        }
-        board.push(row);
-
-
+const neighboursOf = (board, x, y) => {
+  const out = [];
+  for (let i = -1; i <= 1; i++)
+    for (let j = -1; j <= 1; j++) {
+      if ((i || j) && board[x + i]?.[y + j]) out.push(board[x + i][y + j]);
     }
-    return board;
-}
+  return out;
+};
 
-const Board = ({ size, minesCount = 10 }) => {
-    const [board, setBoard] = useState(generateBoard(size));
-    const [openCellCount, setOpenCellCount] = useState(0);
-    const [minesLocation, setMinesLocation] = useState([]);
-    const [gameStatus, setGameStatus] = useState(MINESWEEPER_GAME_STATE.NOT_STARTED)
-    const [flagCount, setFlagCount] = useState(0)
-
-
-    useEffect(() => {
-        if (openCellCount + flagCount === size * size) {
-            setGameStatus(MINESWEEPER_GAME_STATE.WON)
-            revealMines()
-        }
-    }, [openCellCount, flagCount])
-
-    const handleCellClick = (e, cell) => {
-        e.preventDefault();
-        // E.type === "click" or "contextmenu"
-        if (gameStatus == MINESWEEPER_GAME_STATE.OVER) return
-        if (e.type === "click") {
-            handleLeftClick(cell);
-        } else if (e.type === "contextmenu") {
-            handleRightClick(cell)
-        }
-
+// Mines go anywhere except the first clicked cell and its neighbours, so the first click opens an area.
+const placeMines = (board, size, count, safeX, safeY) => {
+  const candidates = [];
+  for (let x = 0; x < size; x++)
+    for (let y = 0; y < size; y++) {
+      if (Math.abs(x - safeX) > 1 || Math.abs(y - safeY) > 1) candidates.push(board[x][y]);
     }
+  for (let i = candidates.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+  }
+  candidates.slice(0, count).forEach((c) => (c.isMine = true));
+  board.flat().forEach((c) => {
+    c.neighborMines = neighboursOf(board, c.x, c.y).filter((n) => n.isMine).length;
+  });
+};
 
-    const handleLeftClick = (cell) => {
-        if (isFirstClick()) {
-            //Initialize the board with random mines and neighbour mines count
-            initializeBoard(cell)
-            return
-        }
-        if (cell?.isFlagged || cell?.isOpened) {
-            return
-        }
-        if (cell?.isMine) {
-            setGameStatus(MINESWEEPER_GAME_STATE.OVER)
-            revealMines()
-            return
-        }
-        const newBoard = structuredClone(board)
-        newBoard[cell.xCordinate][cell.yCordinate].isOpened = true
-        incrementCount()
-        setBoard(newBoard)
+// Opens a cell; zero-count cells spread to their neighbours. Returns how many cells were opened.
+const openFrom = (board, startX, startY) => {
+  let opened = 0;
+  const stack = [board[startX][startY]];
+  while (stack.length) {
+    const cell = stack.pop();
+    if (cell.isOpened || cell.isFlagged || cell.isMine) continue;
+    cell.isOpened = true;
+    opened++;
+    if (cell.neighborMines === 0) stack.push(...neighboursOf(board, cell.x, cell.y));
+  }
+  return opened;
+};
 
+const pad = (n) => String(Math.max(-99, Math.min(999, n))).padStart(3, "0");
 
+const Board = ({ size, minesCount, onReset }) => {
+  const [board, setBoard] = useState(() => makeBoard(size));
+  const [status, setStatus] = useState(STATE.NOT_STARTED);
+  const [openCount, setOpenCount] = useState(0);
+  const [seconds, setSeconds] = useState(0);
 
+  const finished = status === STATE.OVER || status === STATE.WON;
+  const flagCount = board.flat().filter((c) => c.isFlagged).length;
+  const target = size * size - minesCount;
 
+  useEffect(() => {
+    if (status !== STATE.IN_PROGRESS) return;
+    const timer = setInterval(() => setSeconds((s) => s + 1), 1000);
+    return () => clearInterval(timer);
+  }, [status]);
+
+  // Opens cells in a cloned board, then resolves win / loss.
+  const applyOpen = (next, cell, alreadyOpen) => {
+    if (cell.isMine) {
+      next[cell.x][cell.y].exploded = true;
+      next.flat().forEach((c) => c.isMine && !c.isFlagged && (c.isOpened = true));
+      setBoard(next);
+      setStatus(STATE.OVER);
+      return;
     }
-
-    const initializeBoard = (cell) => {
-        // Initialize the board with random mines and neighbour mines count
-        // Return the board
-        const newBoard = addMines(cell);
-        addNeighbouringCells(newBoard)
-        floodFill(newBoard, cell)
-        setBoard(newBoard)
-        // incrementCount()
-        setGameStatus(MINESWEEPER_GAME_STATE.IN_PROGRESS)
-
+    const total = alreadyOpen + openFrom(next, cell.x, cell.y);
+    setOpenCount(total);
+    if (total === target) {
+      next.flat().forEach((c) => c.isMine && (c.isFlagged = true));
+      setStatus(STATE.WON);
     }
-    const incrementCount = () => setOpenCellCount(prev => prev + 1)
+    setBoard(next);
+  };
 
-    const addNeighbouringCells = (newBoard) => {
-        for (let x = 0; x < size; x++) {
-            for (let y = 0; y < size; y++) {
-                if (newBoard[x][y].isMine) continue;
-                let mineCount = 0
-                for (let i = -1; i <= 1; i++) {
-                    for (let j = -1; j <= 1; j++) {
-                        const neighbourX = x + i;
-                        const neighbourY = y + j;
-                        if (neighbourX >= 0 && neighbourX < size && neighbourY >= 0 && neighbourY < size && newBoard[neighbourX][neighbourY].isMine) {
-                            mineCount++
-                        }
-                    }
-                }
-                newBoard[x][y].neighborMines = mineCount
-
-            }
-        }
-
+  const handleOpen = (cell) => {
+    if (finished || cell.isFlagged || cell.isOpened) return;
+    const next = cloneBoard(board);
+    if (status === STATE.NOT_STARTED) {
+      placeMines(next, size, minesCount, cell.x, cell.y);
+      setStatus(STATE.IN_PROGRESS);
     }
+    applyOpen(next, next[cell.x][cell.y], openCount);
+  };
 
-    const revealMines = () => {
-        const newBoard = structuredClone(board)
-        minesLocation.forEach((location) => {
-            const x = Math.floor(location / size)
-            const y = location % size
-            newBoard[x][y].isOpened = true
-        })
-        setBoard(newBoard)
-    }
+  const handleFlag = (cell) => {
+    if (finished || cell.isOpened) return;
+    const next = cloneBoard(board);
+    next[cell.x][cell.y].isFlagged = !cell.isFlagged;
+    setBoard(next);
+  };
 
-    const addMines = (cell) => {
-        const newBoard = structuredClone(board);
-        let exceptionCellsIndex = getNeighbourCells(cell.xCordinate, cell.yCordinate);
-        let minesIndex = []
-        let mineCount = 0;
-        while (mineCount < minesCount) {
-            let randomX = Math.floor(Math.random() * size);
-            let randomY = Math.floor(Math.random() * size);
-            const index = randomX * size + randomY;
-            if (!exceptionCellsIndex.includes(index) && !minesIndex.includes(index)) {
-                newBoard[randomX][randomY].isMine = true;
-                minesIndex.push(index)
-                mineCount++;
-            }
-        }
-        setMinesLocation(minesIndex)
-        return newBoard;
+  // Clicking an opened number whose flags match its count opens all remaining neighbours.
+  const handleChord = (cell) => {
+    if (finished || !cell.neighborMines) return;
+    const around = neighboursOf(board, cell.x, cell.y);
+    if (around.filter((n) => n.isFlagged).length !== cell.neighborMines) return;
+    const next = cloneBoard(board);
+    let opened = openCount;
+    for (const n of around) {
+      if (n.isFlagged || n.isOpened) continue;
+      const t = next[n.x][n.y];
+      if (t.isMine) return applyOpen(next, t, opened);
+      opened += openFrom(next, n.x, n.y);
     }
-    const getNeighbourCells = (x, y) => {
-        const neighbourCells = [];
-        for (let i = -1; i <= 1; i++) {
-            for (let j = -1; j <= 1; j++) {
-                const neighbourX = x + i;
-                const neighbourY = y + j;
-                if (neighbourX >= 0 && neighbourX < size && neighbourY >= 0 && neighbourY < size) {
-                    neighbourCells.push(board[neighbourX][neighbourY].key);
-                }
-            }
-        }
-        return neighbourCells;
-    }
-    const isFirstClick = (cell) => {
-        return openCellCount === 0;
-    }
-    const handleRightClick = (cell) => {
-        if (cell.isOpened || openCellCount == 0) {
-            return;
-        }
+    applyOpen(next, next[cell.x][cell.y], opened);
+  };
 
-        const newBoard = structuredClone(board)
-        const { xCordinate, yCordinate } = cell
-        newBoard[xCordinate][yCordinate].isFlagged = !cell.isFlagged
-        if (cell.isFlagged) {
-            setFlagCount(prev => prev - 1)
-        } else {
-            setFlagCount(prev => prev + 1)
-        }
+  const face = status === STATE.OVER ? "😵" : status === STATE.WON ? "😎" : "🙂";
+  const banner =
+    status === STATE.OVER ? "Boom. Game over" : status === STATE.WON ? `Cleared in ${seconds}s` : "\u00a0";
 
-        setBoard(newBoard);
-    }
-
-    const floodFill = (newBoard, cell) => {
-        const { xCordinate, yCordinate } = cell;
-        if (newBoard[xCordinate][yCordinate].isOpened || newBoard[xCordinate][yCordinate].isMine) {
-            return;
-        }
-        newBoard[xCordinate][yCordinate].isOpened = true;
-        incrementCount()
-        if (newBoard[xCordinate][yCordinate].neighborMines > 0) {
-            return;
-        }
-        for (let i = -1; i <= 1; i++) {
-            for (let j = -1; j <= 1; j++) {
-                const neighbourX = xCordinate + i;
-                const neighbourY = yCordinate + j;
-                if (neighbourX >= 0 && neighbourX < size && neighbourY >= 0 && neighbourY < size) {
-                    floodFill(newBoard, newBoard[neighbourX][neighbourY]);
-                }
-            }
-        }
-    }
-    return <div>
-        <div>
-            <div>Flag Placed - {flagCount}</div>
-        </div>
-        {board.map((row, rowIndex) => (
-            <div key={rowIndex} style={{ display: "flex" }}>
-                {row.map((cell, colIndex) => (
-                    <Cell key={colIndex} cell={cell} clickHandler={(e) => handleCellClick(e, cell)} showMines={gameStatus === MINESWEEPER_GAME_STATE.OVER || gameStatus === MINESWEEPER_GAME_STATE.WON} />
-                ))}
-            </div>
-        ))}
-        {gameStatus}
+  return (
+    <div className="ms-board-wrap">
+      <div className="ms-bar">
+        <span className="ms-lcd" title="Mines left">{pad(minesCount - flagCount)}</span>
+        <button type="button" className="ms-face" onClick={onReset} aria-label="Restart">{face}</button>
+        <span className="ms-lcd" title="Seconds">{pad(seconds)}</span>
+      </div>
+      <div className="ms-grid" style={{ "--n": size, "--cs": size > 20 ? "26px" : size > 12 ? "32px" : "42px" }}>
+        {board.map((row) =>
+          row.map((cell) => (
+            <Cell
+              key={`${cell.x}-${cell.y}`}
+              cell={cell}
+              gameOver={status === STATE.OVER}
+              onOpen={() => handleOpen(cell)}
+              onFlag={() => handleFlag(cell)}
+              onChord={() => handleChord(cell)}
+            />
+          )),
+        )}
+      </div>
+      <p className={`ms-banner ${status === STATE.WON ? "ms-banner-win" : ""} ${status === STATE.OVER ? "ms-banner-lose" : ""}`}>{banner}</p>
     </div>
-
+  );
 };
 
 export default Board;
