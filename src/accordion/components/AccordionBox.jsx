@@ -1,13 +1,23 @@
-import { data } from "autoprefixer";
-
-export default function AccordionBox({data,isOpen,clickHandler}){
-    return <div className="border border-black w-50 mb-4">
-        <div onClick={clickHandler}  className=" cursor-pointer flex p-2 justify-between bg-cyan-300 ">
-            <span>{data.title}</span>
-            <p className={`${!isOpen && '-rotate-180 ' } transition-all duration-500`}>👇</p>
+export default function AccordionBox({ id, data, isOpen, clickHandler }) {
+  return (
+    <div className={`acc-item ${isOpen ? "acc-item-open" : ""}`}>
+      <button
+        type="button"
+        id={`acc-head-${id}`}
+        aria-expanded={isOpen}
+        aria-controls={`acc-panel-${id}`}
+        onClick={clickHandler}
+        className="acc-head"
+      >
+        <span className="acc-num">{String(id + 1).padStart(2, "0")}</span>
+        <span className="acc-head-title">{data.title}</span>
+        <span className="acc-icon" aria-hidden="true">+</span>
+      </button>
+      <div id={`acc-panel-${id}`} role="region" aria-labelledby={`acc-head-${id}`} className="acc-panel">
+        <div className="acc-panel-inner">
+          <p className="acc-content">{data.content}</p>
         </div>
-        <div>
-           {isOpen && <p className="p-2">{data.content}</p>}
-        </div>
+      </div>
     </div>
+  );
 }

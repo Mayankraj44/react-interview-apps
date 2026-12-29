@@ -1,0 +1,36 @@
+.acc-page { display:flex; flex-direction:column; align-items:center; gap:18px; width:min(100%, 640px); font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.acc-title { font-size:1.5rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#ffb000; }
+.acc-controls { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+.acc-btn {
+  padding:8px 16px; border-radius:6px; font:inherit; font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer;
+  border:2px solid #3a4150; background:#1f2430; color:#c9cfdb; transition:transform .12s, box-shadow .12s, border-color .12s;
+}
+.acc-btn:hover:not(:disabled) { transform:translate(-2px,-2px); border-color:#ffb000; color:#fff; box-shadow:3px 3px 0 #3a4150; }
+.acc-btn:active:not(:disabled) { transform:none; box-shadow:none; }
+.acc-btn:disabled { opacity:.35; cursor:not-allowed; }
+.acc-btn-active { background:#ffb000; border-color:#0d0f14; color:#0d0f14; }
+.acc-btn-active:hover:not(:disabled) { color:#0d0f14; }
+
+.acc-list { display:flex; flex-direction:column; gap:14px; width:100%; }
+.acc-item {
+  background:#141821; border:2px solid #3a4150; border-radius:6px; box-shadow:4px 4px 0 #3a4150;
+  transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+.acc-item:hover { border-color:#8b93a5; }
+.acc-item-open { border-color:#ffb000; box-shadow:6px 6px 0 #ff5a36; transform:translate(-2px,-2px); }
+.acc-head {
+  display:flex; align-items:center; gap:14px; width:100%; padding:14px 16px; text-align:left; cursor:pointer;
+  background:none; border:0; color:#fff; font:inherit;
+}
+.acc-head:focus-visible { outline:2px dashed #ffb000; outline-offset:-6px; }
+.acc-num { color:#8b93a5; font-size:.8rem; }
+.acc-item-open .acc-num { color:#ffb000; }
+.acc-head-title { flex:1; font-weight:700; }
+.acc-icon { font-size:1.4rem; font-weight:800; color:#ffb000; transition:transform .25s; }
+.acc-item-open .acc-icon { transform:rotate(135deg); color:#ff5a36; }
+
+/* grid-rows trick animates to the content's natural height */
+.acc-panel { display:grid; grid-template-rows:0fr; transition:grid-template-rows .25s ease; }
+.acc-item-open .acc-panel { grid-template-rows:1fr; }
+.acc-panel-inner { overflow:hidden; }
+.acc-content { padding:0 16px 16px 46px; color:#c9cfdb; font-size:.9rem; line-height:1.6; }
