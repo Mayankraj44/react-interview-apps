@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios, { isCancel } from "axios";
 import { useEffect, useState } from "react";
 
 export default function useFetch(url, mountingCall = true, shouldPreservePreviousData = true) {
@@ -21,7 +21,8 @@ export default function useFetch(url, mountingCall = true, shouldPreservePreviou
         setData(result.data);
       }
     } catch (err) {
-      setError(error);
+      if (isCancel(err)) return; // aborted on unmount, not a real failure
+      setError(true);
       setData(null);
     } finally {
       setLoading(false);
