@@ -1,37 +1,29 @@
-import { useEffect, useState, useRef } from "react"
+import { useEffect, useState, useRef } from "react";
 
-export function useCopy(initialValue = "Copy", nextValue = "Copied") {
-    const [buttonValue, setButtonValue] = useState(initialValue)
-    const timerRef = useRef(null)
+// Returns [buttonLabel, copy, status] where status is "idle" | "copied" | "failed".
+// The label resets after `resetAfter` ms; a new copy restarts that countdown.
+export function useCopy(initialValue = "Copy", nextValue = "Copied", resetAfter = 2000) {
+  const [status, setStatus] = useState("idle");
+  const timerRef = useRef(null);
 
-    useEffect(() => {
-        return () => {
-            if (timerRef?.current) {
-                clearTimeout(timerRef?.current)
-            }
-        }
-    }, [])
+  useEffect(() => () => clearTimeout(timerRef.current), []);
 
-    const success = () => {
-        setButtonValue(nextValue)
-        timerRef.current = setTimeout(() => {
-            console.log("Hello")
-            setButtonValue(initialValue)
-        }, 4000)
+  const flash = (next) => {
+    clearTimeout(timerRef.current);
+    setStatus(next);
+    timerRef.current = setTimeout(() => setStatus("idle"), resetAfter);
+  };
+
+  async function copy(text) {
+    if (!navigator?.clipboard) return flash("failed");
+    try {
+      await navigator.clipboard.writeText(text);
+      flash("copied");
+    } catch {
+      flash("failed");
     }
-    async function copy(text) {
-        setButtonValue(initialValue)
-        if (!navigator?.clipboard) {
-            console.log("Clipboard is not enabled")
-            return
-        }
-        try {
-            await navigator.clipboard.writeText(text)
-            success()
-        }
-        catch (err) {
-            console.log("Something went wrong")
-        }
-    }
-    return [buttonValue, copy]
+  }
+
+  const label = status === "copied" ? nextValue : status === "failed" ? "Failed" : initialValue;
+  return [label, copy, status];
 }
