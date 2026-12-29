@@ -1,84 +1,68 @@
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
-//instead of using a state for active and inactive tiles just use the flat method and sequence state
-// to calculate the active tiles as sequence will have all the active tiles index
+// Active tiles are derived from `sequence` (indices in click order) instead of separate tile state.
+// Once every enabled tile is active they switch off in reverse order (first clicked goes off last).
 
-const createGrid = (size, disabledList) => {
-  return Array(size)
-    .fill()
-    .map((_, rowIndex) =>
-      Array(size)
-        .fill()
-        ?.map((_, colIndex) => {
-          const index = rowIndex * size + colIndex;
-          if (disabledList.includes(index)) {
-            return 0;
-          }
-          return 1;
-        }),
-    );
-};
-
-const Tile = ({ onClickHandler, active, disabled }) => {
+const Tile = ({ order, onClickHandler, active, disabled, locked }) => {
   if (disabled) {
     return <div />;
   }
   return (
-    <div
-      className={` tile ${active ? "active" : "inactive"} `}
-      onClick={() => !active && onClickHandler()}
-    />
+    <button
+      type="button"
+      aria-pressed={active}
+      disabled={active || locked}
+      onClick={onClickHandler}
+      className={`tile ${active ? "active" : "inactive"} ${locked && !active ? "locked" : ""}`}
+    >
+      {active && <span className="tile-order">{order}</span>}
+    </button>
   );
 };
 
 const Grid2 = ({ size = 3, disabledList = [] }) => {
   const [sequence, setSequence] = useState([]);
-  const [reversingFlag, setReversingFlag] = useState(false);
+  const [reversing, setReversing] = useState(false);
+  const total = size * size - disabledList.length;
 
-  const deactivateTile = () => {
-    console.log("deactivate");
-    setReversingFlag(true);
-    const timer = setInterval(() => {
-      setSequence((prev) => {
-        const sequenceClone = [...prev];
-        sequenceClone.pop();
+  useEffect(() => {
+    if (!reversing) return;
+    const timer = setInterval(() => setSequence((prev) => prev.slice(0, -1)), 300);
+    return () => clearInterval(timer);
+  }, [reversing]);
 
-        if (sequenceClone.length === 0) {
-          clearInterval(timer);
-          setReversingFlag(false);
-        }
-        return sequenceClone;
-      });
-    }, 300);
-  };
+  useEffect(() => {
+    if (reversing && sequence.length === 0) setReversing(false);
+  }, [sequence, reversing]);
 
   const handleTileClick = (index) => {
-    const sequenceClone = [...sequence, index];
-    setSequence(sequenceClone);
-    if (sequenceClone?.length === tiles?.flat(1).filter(Boolean).length) {
-      deactivateTile();
-    }
+    const next = [...sequence, index];
+    setSequence(next);
+    if (next.length === total) setReversing(true);
   };
 
-  const tiles = useMemo(() => {
-    return createGrid(size, disabledList);
-  }, []);
-
-  console.log(tiles);
-
   return (
-    <div
-      className="grid-container"
-      style={{ gridTemplateColumns: `repeat(${tiles?.[0].length}, 1fr)` }}
-    >
-      {tiles?.flat(1)?.map((val, index) => (
-        <Tile
-          key={index}
-          disabled={disabledList.includes(index)}
-          active={sequence.includes(index)}
-          onClickHandler={() => val && !reversingFlag && handleTileClick(index)}
-        />
-      ))}
+    <div className="grid-wrap">
+      <div className="grid-status">
+        <span className="grid-pill">
+          {reversing ? "Switching off…" : `${sequence.length} / ${total} lit`}
+        </span>
+        <div className="grid-progress">
+          <div className="grid-progress-bar" style={{ width: `${(sequence.length / total) * 100}%` }} />
+        </div>
+      </div>
+      <div className="grid-container" style={{ gridTemplateColumns: `repeat(${size}, 1fr)` }}>
+        {Array.from({ length: size * size }, (_, index) => (
+          <Tile
+            key={index}
+            disabled={disabledList.includes(index)}
+            active={sequence.includes(index)}
+            order={sequence.indexOf(index) + 1}
+            locked={reversing}
+            onClickHandler={() => handleTileClick(index)}
+          />
+        ))}
+      </div>
     </div>
   );
 };
