@@ -1,4 +1,3 @@
-import React from "react";
 import TrafficLightContainer from "./components/TrafficLightContainer";
 import "./index.css";
 

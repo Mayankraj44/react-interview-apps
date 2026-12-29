@@ -1,17 +1,30 @@
-.pole {
-}
-.traffic-light-container {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  background-color: black;
-  padding: 20px;
-  border-radius: 12px;
-}
+.tl-page { display:flex; flex-direction:column; align-items:center; gap:20px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.tl-title { font-size:1.5rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#ffb000; }
+.tl-body { display:flex; gap:28px; align-items:center; flex-wrap:wrap; justify-content:center; }
 
-.lights {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background-color: white;
+.traffic-light-container {
+  display:flex; flex-direction:column; gap:16px; padding:20px;
+  background:#141821; border:2px solid #3a4150; border-radius:6px; box-shadow:6px 6px 0 #3a4150;
 }
+.lights {
+  width:64px; height:64px; border-radius:50%; cursor:pointer; padding:0;
+  background:#1f2430; border:2px solid #3a4150;
+  transition: transform .12s, background .15s, box-shadow .15s, border-color .15s;
+}
+.lights:hover { transform:scale(1.08); border-color:var(--lamp); }
+.lights:active { transform:scale(.94); }
+.lights:focus-visible { outline:2px dashed #ffb000; outline-offset:4px; }
+.lights-on { background:var(--lamp); border-color:#0d0f14; box-shadow:4px 4px 0 #0d0f14; }
+
+.tl-panel { display:flex; flex-direction:column; gap:10px; min-width:180px; }
+.tl-state { font-size:2rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; transition:color .15s; }
+.tl-count { font-size:3rem; font-weight:800; color:#fff; line-height:1; }
+.tl-progress { height:8px; background:#1f2430; border:2px solid #3a4150; }
+.tl-progress-bar { height:100%; transition:width .1s linear; }
+.tl-btn {
+  padding:8px 16px; border-radius:6px; font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer;
+  border:2px solid #3a4150; background:#1f2430; color:#c9cfdb; transition:transform .12s, box-shadow .12s, border-color .12s;
+}
+.tl-btn:hover { transform:translate(-2px,-2px); border-color:#ffb000; color:#fff; box-shadow:3px 3px 0 #3a4150; }
+.tl-btn:active { transform:none; box-shadow:none; }
+.tl-hint { color:#8b93a5; font-size:.75rem; }
