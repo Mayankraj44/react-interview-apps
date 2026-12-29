@@ -1,12 +1,51 @@
-.spinning {
-  display: inline-block;
-  animation: spin infinite;
-  animation-delay: calc(0.2s * var(--i));
-}
+/* split-flap departure-board look: dark tiles, off-white letters */
+.rl-page { display:flex; flex-direction:column; align-items:center; gap:20px; width:min(100%, 820px); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.rl-hint { color:#8b93a5; font-size:.7rem; letter-spacing:.3em; text-transform:uppercase; }
 
-@keyframes spin {
-  0%,
-  20% {
-    transform: rotateY(360deg);
-  }
+.rl-stage {
+  width:100%; min-height:260px; display:flex; align-items:center; justify-content:center; padding:36px 24px; overflow:hidden;
+  background:#0f0f10; border-radius:18px; perspective:900px;
+  box-shadow: inset 0 0 0 1px #26262a, inset 0 2px 20px rgba(0,0,0,.8), 0 30px 60px -30px rgba(0,0,0,.9);
 }
+.rl-word { display:flex; flex-wrap:wrap; justify-content:center; gap:4px; }
+.rl-letter {
+  position:relative; display:inline-flex; align-items:center; justify-content:center;
+  width:clamp(20px, 3.6vw, 34px); height:clamp(30px, 5.4vw, 50px);
+  font-size:clamp(1rem, 2.8vw, 1.8rem); font-weight:700; color:#f3efe6;
+  background:linear-gradient(#1d1d20 50%, #161618 50%); border-radius:6px; box-shadow: 0 2px 0 #000, inset 0 1px 0 rgba(255,255,255,.06);
+  animation-iteration-count:infinite; animation-timing-function:ease; transition:color .12s;
+}
+/* the hinge line across each tile */
+.rl-letter::after { content:""; position:absolute; left:0; right:0; top:50%; height:2px; margin-top:-1px; background:#000; opacity:.85; }
+.rl-word:hover .rl-letter { animation-play-state:paused; }
+.rl-letter:hover { color:#ffd166; }
+
+.rl-flip { animation-name: rl-flip; }
+.rl-bounce { animation-name: rl-bounce; }
+.rl-wave { animation-name: rl-wave; animation-timing-function:ease-in-out; }
+/* original spin: holds at 360deg for 20% then unwinds slowly back, so letters keep turning in a wave */
+@keyframes rl-flip { 0%, 20% { transform:rotateY(360deg); } }
+@keyframes rl-bounce {
+  0% { transform:translateY(0); animation-timing-function:cubic-bezier(.2,.7,.3,1); }
+  30% { transform:translateY(-34px); animation-timing-function:cubic-bezier(.7,0,.8,.3); }
+  61% { transform:translateY(0); animation-timing-function:cubic-bezier(.2,.7,.3,1); }
+  83% { transform:translateY(-10px); animation-timing-function:cubic-bezier(.7,0,.8,.3); }
+  100% { transform:translateY(0); }
+}
+@keyframes rl-wave { 0%, 100% { transform:translateY(0) rotate(0); } 25% { transform:translateY(-28px) rotate(-8deg); } 75% { transform:translateY(28px) rotate(8deg); } }
+
+.rl-input {
+  width:min(100%, 420px); padding:12px 16px; font:inherit; font-size:1rem; text-align:center; letter-spacing:.2em; color:#f3efe6;
+  background:transparent; border:0; border-bottom:2px solid #3a4150; border-radius:0; outline:none; transition:border-color .15s;
+}
+.rl-input:focus { border-bottom-color:#f3efe6; }
+.rl-input::placeholder { color:#5b6275; }
+
+.rl-controls { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; }
+.rl-seg { display:inline-flex; padding:3px; background:#17181c; border-radius:999px; border:1px solid #26262a; }
+.rl-seg button {
+  padding:7px 16px; border:0; border-radius:999px; background:none; color:#8b93a5; font:inherit; font-size:.8rem; font-weight:600; cursor:pointer;
+  transition: background .2s, color .2s;
+}
+.rl-seg button:hover { color:#f3efe6; }
+.rl-seg button.rl-on { background:#f3efe6; color:#111; }
