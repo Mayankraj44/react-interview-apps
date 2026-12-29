@@ -1,3 +1,39 @@
-.carret-hidden{
-    transform: rotate(90deg);
+.fe-page { width:min(100%, 640px); display:flex; flex-direction:column; gap:14px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.fe-title { font-size:1.5rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#ffb000; }
+.fe-toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.fe-sep { width:2px; height:22px; background:#3a4150; margin:0 4px; }
+.fe-btn {
+  padding:6px 12px; border-radius:6px; font:inherit; font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; cursor:pointer;
+  border:2px solid #3a4150; background:#1f2430; color:#c9cfdb; transition:transform .12s, box-shadow .12s, border-color .12s;
 }
+.fe-btn:hover:not(:disabled) { transform:translate(-2px,-2px); border-color:#ffb000; color:#fff; box-shadow:3px 3px 0 #3a4150; }
+.fe-btn:active:not(:disabled) { transform:none; box-shadow:none; }
+.fe-btn:disabled { opacity:.35; cursor:not-allowed; }
+.fe-danger:hover:not(:disabled) { border-color:#ff5a36; box-shadow:3px 3px 0 #ff5a36; }
+
+.fe-window { background:#141821; border:2px solid #3a4150; border-radius:6px; box-shadow:6px 6px 0 #3a4150; overflow:hidden; }
+.fe-tree { padding:8px 0; height:min(540px, 65vh); overflow-y:auto; } /* fixed height so collapsing folders never shifts the layout */
+.fe-row {
+  display:flex; align-items:center; gap:8px; width:100%; padding-top:6px; padding-bottom:6px; padding-right:12px; border:0; border-radius:0;
+  background:none; color:#d6dbe6; font:inherit; font-size:.85rem; text-align:left; cursor:pointer; border-left:4px solid transparent;
+  transition:background .08s;
+}
+.fe-row:hover { background:#1a1f2b; }
+.fe-row-on, .fe-row-on:hover { background:#242b3a; border-left-color:#ffb000; color:#fff; }
+.fe-row:focus-visible { outline:2px dashed #ffb000; outline-offset:-4px; }
+.fe-caret { width:10px; color:#8b93a5; font-size:.7rem; transition:transform .15s; }
+.fe-caret-open { transform:rotate(90deg); color:#ffb000; }
+.fe-folder { flex:none; }
+.fe-name { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.fe-badge { padding:0 6px; border-radius:999px; background:#0a0c11; color:#8b93a5; font-size:.65rem; }
+.fe-ext { flex:none; min-width:34px; padding:1px 4px; border-radius:3px; color:#0d0f14; font-size:.6rem; font-weight:800; text-align:center; text-transform:uppercase; }
+.fe-empty { padding-top:4px; padding-bottom:4px; font-size:.72rem; color:#5b6275; font-style:italic; }
+
+.fe-new { display:flex; align-items:center; gap:8px; padding-top:5px; padding-bottom:5px; padding-right:12px; }
+.fe-new-icon { color:#ffb000; }
+.fe-new-input { flex:1; padding:4px 8px; font:inherit; font-size:.85rem; color:#fff; background:#0a0c11; border:2px solid #ffb000; border-radius:4px; outline:none; }
+.fe-new-bad { border-color:#ff5a36; }
+.fe-new-msg { font-size:.7rem; color:#ff5a36; }
+
+.fe-status { display:flex; justify-content:space-between; gap:12px; padding:10px 14px; background:#0a0c11; border-top:2px solid #3a4150; font-size:.72rem; color:#8b93a5; }
+.fe-path { color:#ffb000; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
