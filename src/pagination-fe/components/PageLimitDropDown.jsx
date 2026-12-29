@@ -1,13 +1,19 @@
 import { PAGE_LIMIT_OPTIONS } from "../../utils/const";
 
-export default function PageLimitDropDown({currentPageLimit,changeCurrentPageLimit}) {
-    return (
-        <div className="flex justify-end pr-4">
-            <p className="mx-4">Page Limit</p>
-            <select value={currentPageLimit} onChange={(e) => changeCurrentPageLimit(Number(e.target.value))}>
-                {PAGE_LIMIT_OPTIONS.map((value) => <option key={value} value={value}>{value}</option>)}
-
-            </select>
-        </div>
-    )
+export default function PageLimitDropDown({ currentPageLimit, changeCurrentPageLimit }) {
+  return (
+    <div className="pf-limit" role="group" aria-label="Items per page">
+      <span className="pf-label">Per page</span>
+      {PAGE_LIMIT_OPTIONS.map((value) => (
+        <button
+          key={value}
+          type="button"
+          onClick={() => changeCurrentPageLimit(value)}
+          className={`pf-chip ${currentPageLimit === value ? "pf-chip-on" : ""}`}
+        >
+          {value}
+        </button>
+      ))}
+    </div>
+  );
 }
