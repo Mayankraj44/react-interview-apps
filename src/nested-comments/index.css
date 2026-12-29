@@ -1,0 +1,65 @@
+/* Reddit-style dark thread */
+.nc-page {
+  width:min(100%, 720px); display:flex; flex-direction:column; gap:16px; padding:20px 22px;
+  background:#0b1416; border:1px solid #2a3236; border-radius:16px;
+  font-family: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:#d7dadc;
+}
+.nc-head { display:flex; align-items:baseline; justify-content:space-between; }
+.nc-title { font-size:1.05rem; font-weight:700; color:#fff; }
+.nc-count { font-size:.75rem; color:#818384; }
+
+.nc-compose { display:flex; flex-direction:column; border:1px solid #343536; border-radius:16px; padding:12px; background:#0b1416; transition:border-color .15s; }
+.nc-compose:focus-within { border-color:#d7dadc; }
+.nc-compose-as { font-size:.75rem; color:#818384; margin-bottom:6px; }
+.nc-compose-as b { color:#d7dadc; }
+.nc-input { width:100%; resize:vertical; padding:6px 2px; font:inherit; font-size:.9rem; color:#d7dadc; background:none; border:0; outline:none; }
+.nc-input::placeholder { color:#818384; }
+.nc-compose-bar { display:flex; justify-content:flex-end; gap:8px; }
+
+.nc-btn {
+  padding:6px 16px; border:0; border-radius:999px; font:inherit; font-size:.8rem; font-weight:700; cursor:pointer;
+  background:#2a3236; color:#d7dadc; transition:background .12s, opacity .12s;
+}
+.nc-btn:hover:not(:disabled) { background:#333d42; }
+.nc-btn:disabled { opacity:.4; cursor:not-allowed; }
+.nc-btn-primary { background:#115bca; color:#fff; }
+.nc-btn-primary:hover:not(:disabled) { background:#1870f4; }
+
+.nc-thread { display:flex; flex-direction:column; gap:4px; }
+.nc-comment { display:flex; gap:10px; padding-top:10px; }
+.nc-gutter { display:flex; flex-direction:column; align-items:center; width:28px; flex:none; }
+.nc-avatar {
+  width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%;
+  color:#fff; font-size:.6rem; font-weight:700;
+}
+/* clickable thread line collapses the branch, like Reddit */
+.nc-line { flex:1; width:12px; margin-top:4px; padding:0; border:0; border-radius:0; background:none; cursor:pointer; position:relative; }
+.nc-line::before { content:""; position:absolute; left:50%; top:0; bottom:0; width:2px; margin-left:-1px; background:#2a3236; transition:background .12s, width .12s, margin .12s; }
+.nc-line:hover::before { background:#d7dadc; width:3px; margin-left:-1.5px; }
+
+.nc-main { flex:1; min-width:0; }
+.nc-meta { display:flex; align-items:center; gap:6px; font-size:.75rem; min-height:28px; }
+.nc-author { font-weight:700; color:#d7dadc; }
+.nc-dot, .nc-time { color:#818384; }
+.nc-expand { padding:2px 8px; border:0; border-radius:999px; background:none; color:#4fbcff; font:inherit; font-size:.75rem; font-weight:600; cursor:pointer; }
+.nc-expand:hover { background:#1a2428; }
+.nc-text { font-size:.9rem; line-height:1.5; margin:2px 0 6px; }
+
+.nc-actions { display:flex; align-items:center; gap:6px; }
+.nc-votes { display:inline-flex; align-items:center; background:#1a2428; border-radius:999px; }
+.nc-vote { width:30px; height:30px; padding:0; border:0; border-radius:50%; background:none; color:#d7dadc; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; transition:background .12s, color .12s; }
+.nc-vote:hover { background:#2a3236; }
+.nc-vote.nc-up { color:#ff4500; }
+.nc-vote.nc-down { color:#7193ff; }
+.nc-score { min-width:2ch; text-align:center; font-size:.75rem; font-weight:700; }
+.nc-score-up { color:#ff4500; }
+.nc-score-down { color:#7193ff; }
+.nc-action {
+  display:inline-flex; align-items:center; gap:6px; padding:0 12px; height:30px; border:0; border-radius:999px;
+  background:none; color:#d7dadc; font:inherit; font-size:.75rem; font-weight:700; cursor:pointer; transition:background .12s;
+}
+.nc-action:hover { background:#1a2428; }
+
+.nc-reply-form { margin:8px 0; display:flex; flex-direction:column; border:1px solid #343536; border-radius:16px; padding:10px 12px; transition:border-color .15s; }
+.nc-reply-form:focus-within { border-color:#d7dadc; }
+.nc-replies { display:flex; flex-direction:column; }
