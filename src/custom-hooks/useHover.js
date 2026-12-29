@@ -10,16 +10,16 @@ export const useHover = () => {
     const setHoverOff = () => {
       setIsHovered(false);
     };
-    if (elementRef.current) {
-      elementRef.current.addEventListener("mouseenter", setHoverOn);
-      elementRef.current.addEventListener("mouseleave", setHoverOff);
-    }
+    const node = elementRef.current;
+    if (!node) return;
+    node.addEventListener("mouseenter", setHoverOn);
+    node.addEventListener("mouseleave", setHoverOff);
 
     return () => {
-      elementRef.current.removeEventListener("mouseenter", setHoverOn);
-      elementRef.current.removeEventListener("mouseleave", setHoverOff);
+      node.removeEventListener("mouseenter", setHoverOn);
+      node.removeEventListener("mouseleave", setHoverOff);
     };
-  }, [elementRef.current]);
+  }, []);
 
   return [elementRef, isHovered];
 };

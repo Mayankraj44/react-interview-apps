@@ -6,16 +6,11 @@ import { useCallback, useEffect, useRef } from "react";
 // If callback is changed same existing timer should run only callback executed should
 // be replace with new callback
 export function useTimeout(callback, delay = 1000) {
-  const timerRef = useRef(delay);
+  const timerRef = useRef(null);
   const callBackRef = useRef(callback);
   useEffect(() => {
     callBackRef.current = callback;
   }, [callback]);
-
-  useEffect(() => {
-    setTimer();
-    return clear;
-  }, [delay]);
 
   const setTimer = useCallback(() => {
     timerRef.current = setTimeout(() => {
@@ -25,12 +20,17 @@ export function useTimeout(callback, delay = 1000) {
 
   const clear = useCallback(() => {
     timerRef.current && clearTimeout(timerRef.current);
-  }, [callback]);
+  }, []);
+
+  useEffect(() => {
+    setTimer();
+    return clear;
+  }, [setTimer, clear]);
 
   const reset = useCallback(() => {
     clear();
     setTimer();
-  }, [delay]);
+  }, [clear, setTimer]);
 
   return { clear, reset };
 }
