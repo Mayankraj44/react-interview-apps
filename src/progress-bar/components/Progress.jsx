@@ -1,21 +1,27 @@
-import { useEffect } from "react"
-import { useState } from "react"
+import { useEffect, useState } from "react";
 
-export default function Progress({ value }) {
-    const [progressValue, setProgressValue] = useState(0)
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            const progressVal = value > 100 ? 100 : value < 0 ? 0 : value
-            setProgressValue(progressVal)
-        }, 0)
-        return () => clearTimeout(timer)
-    }, [])
+const clamp = (v) => Math.min(100, Math.max(0, v));
 
+export default function Progress({ value, label }) {
+  // start at 0 and move to `value` on the next tick so the first render animates in
+  const [progressValue, setProgressValue] = useState(0);
+  useEffect(() => {
+    const timer = setTimeout(() => setProgressValue(clamp(value)), 0);
+    return () => clearTimeout(timer);
+  }, [value]);
 
-    return <>
-        <div className="progress-container" role="progressbar" aria-valuenow={progressValue} aria-valuemax={100} aria-valuemin={0}>
-            <div className="progress-inner" style={{ width: `${progressValue}%` }} />
-            <div className="progress-label">{progressValue}</div>
-        </div>
-    </>
+  const done = progressValue >= 100;
+  return (
+    <div
+      className="pr-track"
+      role="progressbar"
+      aria-label={label}
+      aria-valuenow={Math.round(progressValue)}
+      aria-valuemax={100}
+      aria-valuemin={0}
+    >
+      <div className={`pr-fill ${done ? "pr-done" : ""}`} style={{ width: `${progressValue}%` }} />
+      <span className="pr-label">{done ? "✓ 100%" : `${Math.round(progressValue)}%`}</span>
+    </div>
+  );
 }
