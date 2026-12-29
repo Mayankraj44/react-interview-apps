@@ -1,49 +1,78 @@
 import { useEffect, useState } from "react";
 import useDebounce from "./useDebounce";
+import "./index.css";
+
+const DELAYS = [300, 500, 1000];
+
+const Meter = ({ title, subtitle, count, value, pending }) => (
+  <div className="db-card">
+    <p className="db-card-title">{title}</p>
+    <p className="db-card-sub">{subtitle}</p>
+    <p className="db-count" key={count}>{count}</p>
+    <p className="db-calls">API calls</p>
+    <p className="db-value">{pending ? "waiting…" : value || "—"}</p>
+  </div>
+);
 
 export function Debounce() {
   const [value, setValue] = useState("");
-  const [value2, setValue2] = useState("");
-  const debouncedValue = useDebounce(value, 500);
+  const [delay, setDelay] = useState(500);
+  const [rawCount, setRawCount] = useState(0);
+  const [debouncedCount, setDebouncedCount] = useState(0);
+  const debouncedValue = useDebounce(value, delay);
 
-  const handleChange =
-    (setterFunc) =>
-    ({ target }) => {
-      setterFunc(target.value);
-    };
+  // each effect run stands in for one "API call"
+  useEffect(() => {
+    if (value) setRawCount((c) => c + 1);
+  }, [value]);
 
   useEffect(() => {
-    console.count("Debounced Data Fetching");
+    if (debouncedValue) setDebouncedCount((c) => c + 1);
   }, [debouncedValue]);
 
-  useEffect(() => {
-    console.count("Data Fetching");
-  }, [value2]);
+  const reset = () => {
+    setValue("");
+    setRawCount(0);
+    setDebouncedCount(0);
+  };
+
+  const saved = rawCount - debouncedCount;
 
   return (
-    <>
-      <div className="flex flex-col">
-        <p>
-          Open the console and type in both text box and see the difference in
-          logs
-        </p>
-        <div className="flex flex-col my-4">
-          <label htmlFor="simple-text">Simple</label>
-          <input
-            val={value2}
-            id="simple-text"
-            onChange={handleChange(setValue2)}
-          />
-        </div>
-        <div className="flex flex-col my-4">
-          <label htmlFor="debounce-text">Debounce</label>
-          <input
-            val={value}
-            id="debounce-text"
-            onChange={handleChange(setValue)}
-          />
-        </div>
+    <div className="db-page">
+      <h2 className="db-title">Debounce</h2>
+      <p className="db-hint">Type fast. One request per keystroke vs one after you pause.</p>
+      <input
+        className="db-input"
+        placeholder="Start typing…"
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        autoFocus
+      />
+      <div className="db-row">
+        <Meter title="Every keystroke" subtitle="no debounce" count={rawCount} value={value} />
+        <Meter
+          title="Debounced"
+          subtitle={`${delay}ms pause`}
+          count={debouncedCount}
+          value={debouncedValue}
+          pending={value !== debouncedValue}
+        />
       </div>
-    </>
+      <p className="db-saved">{saved > 0 ? `${saved} calls saved` : "Type to compare"}</p>
+      <div className="db-controls">
+        {DELAYS.map((d) => (
+          <button
+            key={d}
+            type="button"
+            onClick={() => setDelay(d)}
+            className={`db-btn ${delay === d ? "db-btn-active" : ""}`}
+          >
+            {d}ms
+          </button>
+        ))}
+        <button type="button" onClick={reset} className="db-btn">Reset</button>
+      </div>
+    </div>
   );
 }

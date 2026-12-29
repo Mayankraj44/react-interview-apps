@@ -1,0 +1,33 @@
+.db-page { display:flex; flex-direction:column; align-items:center; gap:16px; width:min(100%, 560px); font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.db-title { font-size:1.5rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#ffb000; }
+.db-hint { color:#8b93a5; font-size:.8rem; text-align:center; }
+.db-input {
+  width:100%; padding:14px 16px; font:inherit; font-size:1rem; color:#fff;
+  background:#141821; border:2px solid #3a4150; border-radius:6px; outline:none;
+  transition: border-color .12s, box-shadow .12s;
+}
+.db-input:focus { border-color:#ffb000; box-shadow:4px 4px 0 #ff5a36; }
+.db-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; width:100%; }
+.db-card {
+  display:flex; flex-direction:column; align-items:center; gap:2px; padding:18px 12px;
+  background:#141821; border:2px solid #3a4150; border-radius:6px; box-shadow:5px 5px 0 #3a4150;
+  transition: transform .12s, box-shadow .12s;
+}
+.db-card:hover { transform:translate(-2px,-2px); box-shadow:7px 7px 0 #3a4150; }
+.db-card-title { font-weight:800; text-transform:uppercase; letter-spacing:.08em; font-size:.8rem; color:#fff; }
+.db-card-sub { color:#8b93a5; font-size:.7rem; }
+.db-count { font-size:3.5rem; font-weight:800; color:#ffb000; line-height:1.1; animation: db-pop .15s ease-out; }
+.db-card:last-child .db-count { color:#ff5a36; }
+.db-calls { color:#8b93a5; font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; }
+.db-value { margin-top:8px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#c9cfdb; font-size:.85rem; min-height:1.3em; }
+@keyframes db-pop { from { transform:scale(1.25); } to { transform:scale(1); } }
+.db-saved { font-weight:800; text-transform:uppercase; letter-spacing:.1em; font-size:.85rem; color:#fff; }
+.db-controls { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+.db-btn {
+  padding:8px 16px; border-radius:6px; font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer;
+  border:2px solid #3a4150; background:#1f2430; color:#c9cfdb; transition:transform .12s, box-shadow .12s, border-color .12s;
+}
+.db-btn:hover { transform:translate(-2px,-2px); border-color:#ffb000; color:#fff; box-shadow:3px 3px 0 #3a4150; }
+.db-btn:active { transform:none; box-shadow:none; }
+.db-btn-active { background:#ffb000; border-color:#0d0f14; color:#0d0f14; }
+.db-btn-active:hover { color:#0d0f14; }
