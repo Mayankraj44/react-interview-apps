@@ -25,75 +25,75 @@ interview-prep/
 │   ├── system-design.md
 │   └── nodejs-backend.md
 ├── dsa/
-│   ├── arrays/                                ✅ Batch 9–10 (original problems)
+│   ├── arrays/
 │   │   ├── 01-medium-cash-drawer-clean-period.md
 │   │   ├── 02-medium-circular-conveyor-best-run.md
 │   │   ├── 03-hard-trim-corrupted-sensor-log.md
 │   │   ├── 04-medium-coupon-checkout-run.md
 │   │   └── 05-hard-stable-cargo-rafts.md
-│   ├── strings/                               ✅ Batch 9–10 (original problems)
+│   ├── strings/
 │   │   ├── 01-medium-pallet-packing-divisible-counts.md
 │   │   ├── 02-hard-mirror-codes-near-palindrome.md
 │   │   ├── 03-medium-rotary-stamp-sorted-run.md
 │   │   ├── 04-medium-tape-echo-k-mismatches.md
 │   │   └── 05-hard-cipher-fragment-search.md
-│   ├── binary-search/                         ✅ Batch 12 (original problems)
+│   ├── binary-search/
 │   │   ├── 01-medium-ferris-wheel-safety-arc.md
 │   │   ├── 02-medium-ferry-battery-fade.md
 │   │   ├── 03-medium-kth-cheapest-bulk-quote.md
 │   │   ├── 04-hard-highlight-reel-best-ratio.md
 │   │   └── 05-hard-night-market-lantern-warmup.md
-│   ├── sliding-window/                        ✅ Batch 11 (original problems)
+│   ├── sliding-window/
 │   │   ├── 01-medium-sticker-siblings-two-runs.md
 │   │   ├── 02-medium-gallery-corridor-pairs.md
 │   │   ├── 03-medium-burst-redundancy-exact.md
 │   │   ├── 04-hard-rowing-crew-selection.md
 │   │   └── 05-hard-choir-clip-one-cut.md
-│   ├── graphs/                                ✅ Batch 11 (original problems)
+│   ├── graphs/
 │   │   ├── 01-medium-sprinkler-courier.md
 │   │   ├── 02-medium-release-train-critical-tasks.md
 │   │   ├── 03-medium-two-shift-roster.md
 │   │   ├── 04-hard-canal-drawbridges.md
 │   │   └── 05-hard-cable-cut-client-server.md
-│   ├── dynamic-programming/                   ✅ Batch 11 (original problems)
+│   ├── dynamic-programming/
 │   │   ├── 01-medium-drone-relay-battery.md
 │   │   ├── 02-medium-twin-belt-truck-loading.md
 │   │   ├── 03-medium-jam-proof-coin-slot.md
 │   │   ├── 04-hard-night-vault-audit.md
 │   │   └── 05-hard-pipeline-pump-placement.md
-│   └── trees-and-tries/                       ✅ Batch 11 (original problems)
+│   └── trees-and-tries/
 │       ├── 01-medium-scanner-autofill-keystrokes.md
 │       ├── 02-medium-ridge-trail-single-summit.md
 │       ├── 03-medium-channel-isolation-live.md
 │       ├── 04-hard-pump-station-bottleneck-pressure.md
 │       └── 05-hard-relay-window-ancestor-xor.md
 ├── system-design/
-│   ├── networking/README.md                   ✅ Batch 1
-│   ├── caching/README.md                      ✅ Batch 1
-│   ├── databases-and-indexing/README.md       ✅ Batch 4
-│   ├── queues-and-streams/README.md           ✅ Batch 4
-│   ├── auth-and-security/README.md            ✅ Batch 4
-│   ├── mobile-sync-and-offline/README.md      ✅ Batch 5
-│   └── observability/README.md                ✅ Batch 5
+│   ├── networking/README.md
+│   ├── caching/README.md
+│   ├── databases-and-indexing/README.md
+│   ├── queues-and-streams/README.md
+│   ├── auth-and-security/README.md
+│   ├── mobile-sync-and-offline/README.md
+│   └── observability/README.md
 └── sde2-sde3-question-bank/
     ├── dsa/
-    │   ├── 01-lru-cache-with-ttl.md                       ✅ Batch 1
-    │   ├── 02-interval-scheduling-meeting-rooms.md        ✅ Batch 6
-    │   ├── 03-shortest-paths-cheapest-route-k-stops.md    ✅ Batch 6
-    │   ├── 04-rate-limiter-primitives.md                  ✅ Batch 6
-    │   └── 05-async-mutex-semaphore-single-flight.md      ✅ Batch 6
+    │   ├── 01-lru-cache-with-ttl.md
+    │   ├── 02-interval-scheduling-meeting-rooms.md
+    │   ├── 03-shortest-paths-cheapest-route-k-stops.md
+    │   ├── 04-rate-limiter-primitives.md
+    │   └── 05-async-mutex-semaphore-single-flight.md
     ├── system-design/
-    │   ├── 01-idempotent-checkout-payments.md             ✅ Batch 1
-    │   ├── 02-real-time-chat-and-feed.md                  ✅ Batch 7
-    │   └── 03-offline-first-mobile-sync.md                ✅ Batch 7
+    │   ├── 01-idempotent-checkout-payments.md
+    │   ├── 02-real-time-chat-and-feed.md
+    │   └── 03-offline-first-mobile-sync.md
     └── machine-coding/                                    (each: README.md = spec + ACs + rubric; src/ = reference, React + Vite)
-        ├── 01-debounced-search-cursor-pagination/         ✅ Batch 1
+        ├── 01-debounced-search-cursor-pagination/
         │   └── src/ api.ts · useDebouncedValue.ts · useCursorSearch.ts · useInfiniteScroll.ts · SearchPage.tsx · SearchPage.css
-        ├── 02-optimistic-updates-rollback-conflict-queue/ ✅ Batch 8
+        ├── 02-optimistic-updates-rollback-conflict-queue/
         │   └── src/ api.ts · taskStore.ts · useTasks.ts · TaskList.tsx · TaskList.css
-        ├── 03-virtualized-list-image-cache-offline-queue/ ✅ Batch 8
+        ├── 03-virtualized-list-image-cache-offline-queue/
         │   └── src/ api.ts · useVirtualList.ts · imageCache.ts · useImage.ts · offlineQueue.ts · ProductFeed.tsx · ProductFeed.css
-        └── 04-router-token-refresh-mutex/                 ✅ Batch 8
+        └── 04-router-token-refresh-mutex/
             └── src/ mockServer.ts · authClient.ts · router.tsx · App.tsx · App.css
 ```
 
@@ -116,24 +116,7 @@ interview-prep/
 | Design | Sound components and data model; knows standard building blocks | Quantifies trade-offs, failure modes, migrations, cost; sets direction for others |
 | Mobile / full-stack | Builds the feature end to end | Reasons about the client–server contract: offline, retries, versioning, performance budgets |
 
-## Batch roadmap
-
-| Batch | Content | Status |
-|---|---|---|
-| 1 | Root README, templates, `dsa/binary-search`, `system-design/{caching,networking}`, one item per question-bank subfolder | ✅ |
-| 2 | `dsa/sliding-window`, `dsa/graphs` (5 questions each); machine coding moved to React (web) | ✅ |
-| 3 | `dsa/dynamic-programming`, `dsa/trees-and-tries` (5 questions each) | ✅ |
-| 4 | `system-design/{databases-and-indexing,queues-and-streams,auth-and-security}` | ✅ |
-| 5 | `system-design/{mobile-sync-and-offline,observability}` | ✅ |
-| 6 | Question bank DSA: interval scheduling, shortest paths, rate limiter, async mutex/semaphore | ✅ |
-| 7 | Question bank system design: real-time chat/feed, offline-first mobile sync | ✅ |
-| 8 | Machine coding (React): optimistic updates + rollback + conflict queue; virtualized list + image cache + offline action queue; client-side router with protected routes + token-refresh mutex | ✅ |
-| 9 | `dsa/arrays` (3) + `dsa/strings` (2): 5 original problems (not from LeetCode) | ✅ |
-| 10 | `dsa/arrays` +2, `dsa/strings` +3: 5 more original problems (each topic now 5) | ✅ |
-| 11 | Replaced `dsa/{sliding-window,graphs,dynamic-programming,trees-and-tries}` with 20 original problems | ✅ |
-| 12 | Replaced `dsa/binary-search` with 5 original problems (every DSA topic is now original) | ✅ |
-
-## Suggested study order (all batches done)
+## Suggested study order
 
 1. Week 1: `dsa/` (one topic per day) + `cheatsheets/dsa.md`.
 2. Week 2: `system-design/` concepts, then question bank system design 01 → 03 (timed, 60 min each).
